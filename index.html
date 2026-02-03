@@ -26,6 +26,8 @@
       z-index: 2;
       animation: popIn 0.8s ease;
       max-width: 90%;
+      position: relative; /* important for button positioning */
+      height: 250px; /* fixed height so "Nei" stays inside */
     }
 
     @keyframes popIn {
@@ -53,8 +55,8 @@
 
     .buttons {
       position: relative;
-      height: 140px;
-      margin-top: 30px;
+      height: 120px;
+      margin-top: 20px;
     }
 
     button {
@@ -69,6 +71,7 @@
 
     #yes {
       left: 10px;
+      bottom: 10px;
       background: #ff4d6d;
       color: white;
       box-shadow: 0 6px 15px rgba(255,77,109,0.5);
@@ -80,6 +83,7 @@
 
     #no {
       right: 10px;
+      bottom: 10px;
       background: #eee;
       color: #444;
     }
@@ -127,6 +131,7 @@
 
     .cats span:nth-child(2) { animation-delay: 0.15s; }
     .cats span:nth-child(3) { animation-delay: 0.3s; }
+
   </style>
 </head>
 <body>
@@ -143,10 +148,16 @@
 
   <script>
     const noBtn = document.getElementById("no");
+    const card = document.querySelector(".card");
 
     function moveNoButton() {
-      const maxX = window.innerWidth - 120;
-      const maxY = window.innerHeight - 80;
+      const cardRect = card.getBoundingClientRect();
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      // Keep button inside card
+      const maxX = cardRect.width - btnWidth - 10; // 10px padding
+      const maxY = cardRect.height - btnHeight - 10;
 
       const x = Math.random() * maxX;
       const y = Math.random() * maxY;
@@ -155,10 +166,10 @@
       noBtn.style.top = y + "px";
     }
 
-    // Desktop
+    // Desktop hover
     noBtn.addEventListener("mouseover", moveNoButton);
 
-    // Mobile
+    // Mobile touch
     noBtn.addEventListener("touchstart", (e) => {
       e.preventDefault();
       moveNoButton();
