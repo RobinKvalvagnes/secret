@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Vil du være min valentin? 😻</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      z-index: 2;
+      animation: popIn 0.8s ease;
+      max-width: 90%;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    .cat {
+      font-size: 4em;
+      animation: jump 1s infinite ease-in-out;
+      margin-bottom: 10px;
+    }
+
+    @keyframes jump {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-25px); }
+      100% { transform: translateY(0); }
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.15s ease;
+    }
+
+    #yes {
+      left: 10px;
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 6px 15px rgba(255,77,109,0.5);
+    }
+
+    #yes:active {
+      transform: scale(1.1);
+    }
+
+    #no {
+      right: 10px;
+      background: #eee;
+      color: #444;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    .celebration {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      animation: popIn 0.6s ease;
+    }
+
+    .cats {
+      font-size: 4.5em;
+      display: flex;
+      gap: 20px;
+    }
+
+    .cats span {
+      animation: jump 0.9s infinite ease-in-out;
+    }
+
+    .cats span:nth-child(2) { animation-delay: 0.15s; }
+    .cats span:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="cat">😺💘</div>
+    <h1>Vil du være min valentin?</h1>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">JA 😻</button>
+      <button id="no">Nei 🙀</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveNoButton() {
+      const maxX = window.innerWidth - 120;
+      const maxY = window.innerHeight - 80;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Desktop
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Mobile
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div class="celebration">
+          <h1 style="font-size:3em;">YAAAAAY 😻💖</h1>
+          <div class="cats">
+            <span>🐱</span>
+            <span>🐱</span>
+            <span>🐱</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = ["💖","💕","💘","💗","😻"][Math.floor(Math.random()*5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }, 400);
+  </script>
+
+</body>
+</html>
